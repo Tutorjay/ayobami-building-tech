@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Apprenticeship | Ayobami Building-Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
+      <a href="index.html" class="flex flex-col">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-wide text-amber-700">AYOBAMI BUILDING-TECH</span>
+        <span class="text-xs text-gray-500 italic">Building &amp; Interior Designs</span>
+      </a>
+      <div class="hidden md:flex space-x-6 font-medium text-gray-700">
+        <a href="index.html" class="hover:text-amber-700 transition">Home</a>
+        <a href="services.html" class="hover:text-amber-700 transition">Services</a>
+        <a href="work-form.html" class="hover:text-amber-700 transition">Book a Project</a>
+        <a href="apprentice.html" class="text-amber-700 font-bold">Apprenticeship</a>
+      </div>
+      <a href="https://wa.me/234708394567" target="_blank" rel="noopener noreferrer"
+         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+        <i class="fab fa-whatsapp text-lg"></i> <span class="hidden sm:inline">Chat Now</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="flex-grow py-16 px-4 max-w-4xl mx-auto w-full">
+    <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-6 sm:p-10">
+      <div class="text-center mb-8">
+        <span class="bg-amber-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Learn a Skill</span>
+        <h1 class="text-3xl font-extrabold mt-3">Apprentice Application Form</h1>
+        <p class="text-gray-300 mt-1">Interested in learning P.O.P ceiling, screeding, and building technology? Apply below.</p>
+      </div>
+
+      <!-- Downloadable Apprenticeship Agreement Box -->
+      <div class="bg-slate-800 border border-amber-500/40 rounded-xl p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-amber-400 text-lg">
+            <i class="fas fa-file-pdf mr-2"></i>Apprenticeship Agreement Form
+          </h2>
+          <p class="text-gray-300 text-sm">
+            Please read, download/print, and sign this agreement with your parent or guardian.
+          </p>
+        </div>
+        <a href="agreement-form.html" target="_blank" rel="noopener noreferrer"
+           class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-sm whitespace-nowrap transition flex items-center gap-2">
+          <i class="fas fa-download"></i> View / Download PDF
+        </a>
+      </div>
+
+      <form id="apprenticeForm" class="space-y-5">
+        <input type="hidden" name="_subject" value="New Apprentice Application - Ayobami Building-Tech" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" style="display:none" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">Full Name *</label>
+            <input type="text" name="Apprentice Name" id="a_name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Enter your full name" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">Age *</label>
+            <input type="number" name="Age" id="a_age" min="15" max="60" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="e.g. 20" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">Your Phone Number *</label>
+            <input type="tel" name="Phone Number" id="a_phone" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="e.g. 08012345678" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">Your Email Address *</label>
+            <input type="email" name="Email" id="a_email" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">Mother's Full Name *</label>
+            <input type="text" name="Mother Name" id="a_mother_name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Mother's full name" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">Mother's Phone Number *</label>
+            <input type="tel" name="Mother Phone" id="a_mother_phone" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Mother's phone number" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-200 mb-1">Previous Knowledge / Experience *</label>
+          <textarea name="Previous Knowledge" id="a_knowledge" rows="3" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Do you have any previous experience in P.O.P, carpentry, building, or are you a complete beginner?"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-lg shadow transition flex items-center justify-center gap-2">
+          <i class="fab fa-whatsapp text-xl"></i> Submit Application (Email &amp; WhatsApp)
+        </button>
+        <p id="apprenticeStatus" class="text-center text-sm font-medium mt-2 hidden"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-slate-950 text-gray-400 text-center text-xs py-6">
+    &copy; 2026 Ayobami Building-Tech. All rights reserved.
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

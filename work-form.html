@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Book a Project | Ayobami Building-Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
+      <a href="index.html" class="flex flex-col">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-wide text-amber-700">AYOBAMI BUILDING-TECH</span>
+        <span class="text-xs text-gray-500 italic">Building &amp; Interior Designs</span>
+      </a>
+      <div class="hidden md:flex space-x-6 font-medium text-gray-700">
+        <a href="index.html" class="hover:text-amber-700 transition">Home</a>
+        <a href="services.html" class="hover:text-amber-700 transition">Services</a>
+        <a href="work-form.html" class="text-amber-700 font-bold">Book a Project</a>
+        <a href="apprentice.html" class="hover:text-amber-700 transition">Apprenticeship</a>
+      </div>
+      <a href="https://wa.me/234708394567" target="_blank" rel="noopener noreferrer"
+         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+        <i class="fab fa-whatsapp text-lg"></i> <span class="hidden sm:inline">Chat Now</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="flex-grow py-16 px-4 max-w-4xl mx-auto w-full">
+    <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-10 border border-gray-100">
+      <div class="text-center mb-8">
+        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Hire Us</span>
+        <h1 class="text-3xl font-extrabold text-slate-900 mt-3">Project / Work Request Form</h1>
+        <p class="text-gray-600 mt-1">Need P.O.P ceiling, screeding, renovation, or full house construction? Fill this form.</p>
+      </div>
+
+      <form id="projectForm" class="space-y-5">
+        <input type="hidden" name="_subject" value="New Project Request - Ayobami Building-Tech" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" style="display:none" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name *</label>
+            <input type="text" name="Client Name" id="w_name" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none" placeholder="Enter your full name" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Phone / WhatsApp Number *</label>
+            <input type="tel" name="Phone Number" id="w_phone" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none" placeholder="e.g. 08012345678" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+            <input type="email" name="Email" id="w_email" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Project Location (City/Area) *</label>
+            <input type="text" name="Location" id="w_location" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none" placeholder="e.g. Akure, Ondo State" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">What Do You Want to Build / Do? *</label>
+            <select name="Service Needed" id="w_service" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none bg-white">
+              <option value="">-- Select a Service --</option>
+              <option value="P.O.P Ceiling Installation">P.O.P Ceiling Installation</option>
+              <option value="Plaster Board / Gypsum Board">Plaster Board / Gypsum Board</option>
+              <option value="Polystyrene Ceiling">Polystyrene Ceiling</option>
+              <option value="Drywall Screeding">Drywall Screeding</option>
+              <option value="Renovation">Renovation</option>
+              <option value="Full House Building Construction">Full House Building Construction</option>
+              <option value="Multiple Services">Multiple Services</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Estimated Timeline</label>
+            <select name="Timeline" id="w_timeline" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none bg-white">
+              <option value="Immediately">Immediately</option>
+              <option value="Within 1 Month">Within 1 Month</option>
+              <option value="1 - 3 Months">1 - 3 Months</option>
+              <option value="Just Making Inquiries">Just Making Inquiries</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Project Details</label>
+          <textarea name="Project Details" id="w_details" rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-amber-600 focus:outline-none" placeholder="Briefly describe what you need..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-lg shadow transition flex items-center justify-center gap-2">
+          <i class="fas fa-paper-plane"></i> Submit Project Request (Email &amp; WhatsApp)
+        </button>
+        <p id="workStatus" class="text-center text-sm font-medium mt-2 hidden"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-slate-950 text-gray-400 text-center text-xs py-6">
+    &copy; 2026 Ayobami Building-Tech. All rights reserved.
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
