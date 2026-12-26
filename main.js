@@ -1,6 +1,6 @@
 const TARGET_EMAIL = "Ayobamiayobami73@gmail.com";
 const CC_EMAIL = "justusjamb2019@gmail.com";
-const WHATSAPP_NUMBER = "234708394567";
+const WHATSAPP_NUMBER = "2348103215804";
 
 async function handleDualSubmit(formElement, statusElement, whatsappMessage) {
   statusElement.classList.remove("hidden", "text-red-500", "text-green-600", "text-green-400");
