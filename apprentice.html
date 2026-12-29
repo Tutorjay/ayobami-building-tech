@@ -1,113 +1,251 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="X-Frame-Options" content="DENY" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Apprenticeship | Ayobami Building-Tech</title>
+  <title>Apprenticeship | AYOBAMI BUILDING-TECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0d110f',
+            clay: '#c27d58',
+            clayDark: '#a86744',
+            stoneBg: '#f6f5f2',
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+<body class="bg-white text-neutral-900 font-sans antialiased">
 
-  <nav class="bg-white shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
-      <a href="index.html" class="flex flex-col">
-        <span class="text-xl sm:text-2xl font-extrabold tracking-wide text-amber-700">AYOBAMI BUILDING-TECH</span>
-        <span class="text-xs text-gray-500 italic">Building &amp; Interior Designs</span>
+  <!-- Top Navigation (Matches index.html) -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <span class="w-10 h-10 rounded-full border border-white/30 bg-white/5 flex items-center justify-center font-serif text-lg font-semibold tracking-tight">
+          abt
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-semibold tracking-wide">Ayobami Building-Tech</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400">Finishing &amp; Construction</span>
+        </span>
       </a>
-      <div class="hidden md:flex space-x-6 font-medium text-gray-700">
-        <a href="index.html" class="hover:text-amber-700 transition">Home</a>
-        <a href="services.html" class="hover:text-amber-700 transition">Services</a>
-        <a href="work-form.html" class="hover:text-amber-700 transition">Book a Project</a>
-        <a href="apprentice.html" class="text-amber-700 font-bold">Apprenticeship</a>
-      </div>
-      <a href="https://wa.me/2348103215804" target="_blank" rel="noopener noreferrer"
-         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
-        <i class="fab fa-whatsapp text-lg"></i> <span class="hidden sm:inline">Chat Now</span>
-      </a>
-    </div>
-  </nav>
 
-  <main class="flex-grow py-16 px-4 max-w-4xl mx-auto w-full">
-    <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-6 sm:p-10">
-      <div class="text-center mb-8">
-        <span class="bg-amber-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Learn a Skill</span>
-        <h1 class="text-3xl font-extrabold mt-3">Apprentice Application Form</h1>
-        <p class="text-gray-300 mt-1">Interested in learning P.O.P ceiling, screeding, and building technology? Apply below.</p>
-      </div>
-
-      <!-- Downloadable Apprenticeship Agreement Box -->
-      <div class="bg-slate-800 border border-amber-500/40 rounded-xl p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <h2 class="font-bold text-amber-400 text-lg">
-            <i class="fas fa-file-pdf mr-2"></i>Apprenticeship Agreement Form
-          </h2>
-          <p class="text-gray-300 text-sm">
-            Please read, download/print, and sign this agreement with your parent or guardian.
-          </p>
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-neutral-200">
+        <div class="relative group">
+          <button type="button" class="flex items-center gap-1 py-2 hover:text-white transition">
+            Services <span class="text-xs opacity-70">▾</span>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-56">
+            <div class="bg-white text-neutral-900 shadow-xl border border-neutral-200 py-2 text-sm">
+              <a href="services.html" class="block px-4 py-2 hover:bg-stoneBg">Services Overview</a>
+              <a href="services.html#pop" class="block px-4 py-2 hover:bg-stoneBg">P.O.P Ceilings</a>
+              <a href="services.html#screeding" class="block px-4 py-2 hover:bg-stoneBg">Wall Screeding</a>
+              <a href="services.html#finishing" class="block px-4 py-2 hover:bg-stoneBg">Interior &amp; Exterior Finishing</a>
+              <a href="services.html#supervision" class="block px-4 py-2 hover:bg-stoneBg">Site Supervision</a>
+            </div>
+          </div>
         </div>
-        <a href="agreement-form.html" target="_blank" rel="noopener noreferrer"
-           class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-sm whitespace-nowrap transition flex items-center gap-2">
-          <i class="fas fa-download"></i> View / Download PDF
+
+        <div class="relative group">
+          <button type="button" class="flex items-center gap-1 py-2 hover:text-white transition">
+            Projects <span class="text-xs opacity-70">▾</span>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-56">
+            <div class="bg-white text-neutral-900 shadow-xl border border-neutral-200 py-2 text-sm">
+              <a href="index.html#sectors" class="block px-4 py-2 hover:bg-stoneBg">Duplexes &amp; Villas</a>
+              <a href="index.html#sectors" class="block px-4 py-2 hover:bg-stoneBg">Apartment Blocks</a>
+              <a href="index.html#sectors" class="block px-4 py-2 hover:bg-stoneBg">Commercial Spaces</a>
+              <a href="agreement-form.html" class="block px-4 py-2 hover:bg-stoneBg">Agreement Form</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="index.html#faq" class="hover:text-white transition">FAQ</a>
+        <a href="apprentice.html" class="text-white border-b border-clay pb-0.5">Apprenticeship</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-3 shrink-0">
+        <a href="index.html#consultation" class="bg-clay hover:bg-clayDark text-white text-sm font-medium px-5 py-2.5 transition">
+          Request Consultation
+        </a>
+        <a href="https://wa.me/2348103215804" target="_blank" rel="noopener noreferrer"
+           class="border border-white/35 hover:border-white text-white text-sm font-medium px-4 py-2.5 transition">
+          WhatsApp
         </a>
       </div>
 
-      <form id="apprenticeForm" class="space-y-5">
-        <input type="hidden" name="_subject" value="New Apprentice Application - Ayobami Building-Tech" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="text" name="_honey" style="display:none" />
+      <button id="menuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 text-white">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-semibold text-gray-200 mb-1">Full Name *</label>
-            <input type="text" name="Apprentice Name" id="a_name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Enter your full name" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-gray-200 mb-1">Age *</label>
-            <input type="number" name="Age" id="a_age" min="15" max="60" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="e.g. 20" />
-          </div>
+    <div id="mobileMenu" class="hidden lg:hidden bg-obsidian border-t border-white/10 px-5 py-5 space-y-3 text-sm">
+      <a href="index.html" class="block py-1.5 text-neutral-200">Home</a>
+      <a href="services.html" class="block py-1.5 text-neutral-200">Services Overview</a>
+      <a href="apprentice.html" class="block py-1.5 text-white font-medium">Apprenticeship</a>
+      <a href="agreement-form.html" class="block py-1.5 text-neutral-200">Agreement Form</a>
+      <div class="pt-3 flex flex-col gap-2">
+        <a href="index.html#consultation" class="bg-clay text-white text-center py-2.5 font-medium">Request Consultation</a>
+        <a href="https://wa.me/2348103215804" target="_blank" rel="noopener noreferrer" class="border border-white/30 text-center py-2.5">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Header Band -->
+  <section class="bg-obsidian text-white py-16 lg:py-20 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-5 lg:px-8">
+      <p class="text-xs uppercase tracking-[0.28em] text-clay font-semibold">Learn a Trade</p>
+      <h1 class="mt-3 font-serif text-4xl sm:text-6xl font-medium leading-[1.05] max-w-3xl">
+        Apprentice Application Form
+      </h1>
+      <p class="mt-4 max-w-2xl text-neutral-300 text-base sm:text-lg leading-relaxed">
+        Interested in learning P.O.P ceiling design, interior and exterior screeding, and disciplined site finishing? Submit your application below and review the agreement with your parent or guardian.
+      </p>
+    </div>
+  </section>
+
+  <!-- Agreement Callout + Application Form -->
+  <section class="py-16 lg:py-20 bg-stoneBg">
+    <div class="max-w-4xl mx-auto px-5 lg:px-8 space-y-8">
+
+      <!-- Agreement Form Card (replaces the old bright orange/blue box with mature editorial styling) -->
+      <div class="bg-obsidian text-white border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-clay font-semibold">Required Documentation</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium">Apprenticeship Agreement Form</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Please read, download or print, and review this agreement with your parent or guardian before resuming on site.
+          </p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-semibold text-gray-200 mb-1">Your Phone Number *</label>
-            <input type="tel" name="Phone Number" id="a_phone" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="e.g. 08012345678" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-gray-200 mb-1">Your Email Address *</label>
-            <input type="email" name="Email" id="a_email" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="you@example.com" />
-          </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="agreement-form.html"
+             class="bg-clay hover:bg-clayDark text-white text-sm font-semibold px-5 py-3 transition">
+            View Agreement
+          </a>
+          <a href="agreement-form.html?print=1"
+             class="border border-white/35 hover:border-white text-white text-sm font-medium px-5 py-3 transition">
+            Print / Save PDF
+          </a>
         </div>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <!-- Application Form -->
+      <form id="apprenticeForm" data-form-type="Apprenticeship Application" class="bg-white border border-neutral-200 p-7 sm:p-10 shadow-sm space-y-6">
+        <div class="grid sm:grid-cols-2 gap-6">
           <div>
-            <label class="block text-sm font-semibold text-gray-200 mb-1">Mother's Full Name *</label>
-            <input type="text" name="Mother Name" id="a_mother_name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Mother's full name" />
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aName">Full Name *</label>
+            <input id="aName" name="Name" type="text" required placeholder="Enter your full name"
+                   class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-obsidian" />
           </div>
           <div>
-            <label class="block text-sm font-semibold text-gray-200 mb-1">Mother's Phone Number *</label>
-            <input type="tel" name="Mother Phone" id="a_mother_phone" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Mother's phone number" />
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aPhone">Phone / WhatsApp *</label>
+            <input id="aPhone" name="Phone" type="tel" required placeholder="0810 321 5804"
+                   class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aAddress">Home Address *</label>
+            <input id="aAddress" name="Address" type="text" required placeholder="Street, area, city"
+                   class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aGuardian">Parent / Guardian Phone *</label>
+            <input id="aGuardian" name="Guardian_Phone" type="tel" required placeholder="Guardian phone number"
+                   class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aTrack">Primary Track</label>
+            <select id="aTrack" name="Track"
+                    class="w-full border border-neutral-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-obsidian">
+              <option value="P.O.P Ceiling & Screeding">P.O.P Ceiling &amp; Screeding</option>
+              <option value="Building Finishing & Site Operations">Building Finishing &amp; Site Operations</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aStart">Preferred Start Window</label>
+            <select id="aStart" name="Start_Window"
+                    class="w-full border border-neutral-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-obsidian">
+              <option value="Immediate">Immediate</option>
+              <option value="Next Month">Next Month</option>
+              <option value="After School / Holiday">After School / Holiday</option>
+            </select>
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-semibold text-gray-200 mb-1">Previous Knowledge / Experience *</label>
-          <textarea name="Previous Knowledge" id="a_knowledge" rows="3" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="Do you have any previous experience in P.O.P, carpentry, building, or are you a complete beginner?"></textarea>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-2" for="aReason">Why do you want to join? *</label>
+          <textarea id="aReason" name="Reason" rows="4" required placeholder="Share your commitment, background, or goals..."
+                    class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-obsidian"></textarea>
         </div>
 
-        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-lg shadow transition flex items-center justify-center gap-2">
-          <i class="fab fa-whatsapp text-xl"></i> Submit Application (Email &amp; WhatsApp)
-        </button>
-        <p id="apprenticeStatus" class="text-center text-sm font-medium mt-2 hidden"></p>
+        <label class="flex items-start gap-3 text-sm text-neutral-700">
+          <input type="checkbox" name="Agreement_Acknowledged" value="Yes" required class="mt-1 accent-obsidian" />
+          <span>I confirm that I and my parent/guardian have reviewed the <a href="agreement-form.html" class="underline text-neutral-900">Apprenticeship Agreement Form</a> and site rules.</span>
+        </label>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <button type="submit" class="bg-clay hover:bg-clayDark text-white px-8 py-3.5 text-sm font-semibold tracking-wide transition">
+            Submit Application &amp; Open WhatsApp
+          </button>
+          <p id="formStatus" class="text-sm text-neutral-600"></p>
+        </div>
       </form>
     </div>
-  </main>
+  </section>
 
-  <footer class="bg-slate-950 text-gray-400 text-center text-xs py-6">
-    &copy; 2026 Ayobami Building-Tech. All rights reserved.
+  <!-- Dark Footer (Matches index.html) -->
+  <footer class="bg-obsidian text-neutral-300 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="pb-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm border-b border-white/15">
+        <div>
+          <h3 class="text-white font-semibold mb-3">Services</h3>
+          <ul class="space-y-2">
+            <li><a href="services.html" class="hover:text-white">Services Overview</a></li>
+            <li><a href="services.html#pop" class="hover:text-white">P.O.P Ceilings</a></li>
+            <li><a href="services.html#screeding" class="hover:text-white">Wall Screeding</a></li>
+            <li><a href="services.html#supervision" class="hover:text-white">Site Supervision</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold mb-3">Apprenticeship</h3>
+          <ul class="space-y-2">
+            <li><a href="apprentice.html" class="hover:text-white">Application Form</a></li>
+            <li><a href="agreement-form.html" class="hover:text-white">Agreement Form</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold mb-3">Direct Contact</h3>
+          <ul class="space-y-2">
+            <li><a href="https://wa.me/2348103215804" class="hover:text-white">WhatsApp: +234 810 321 5804</a></li>
+            <li><a href="index.html#consultation" class="hover:text-white">Request Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold mb-3">Standards</h3>
+          <p class="text-neutral-400 leading-relaxed">
+            Structured quoting, clean jobsite handoffs, and dual-channel inquiry tracking.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs text-neutral-500">
+        <p>© <span id="year"></span> Ayobami Building-Tech. All rights reserved.</p>
+        <p>Built for Cloudflare Pages / Workers</p>
+      </div>
+    </div>
   </footer>
 
   <script src="main.js"></script>
