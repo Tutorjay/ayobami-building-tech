@@ -1,244 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apprenticeship Agreement Form | Ayobami Building-Tech</title>
+  <title>Apprenticeship Agreement Form | AYOBAMI BUILDING-TECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0d110f',
+            clay: '#c27d58',
+            clayDark: '#a86744',
+            stoneBg: '#f6f5f2',
+          },
+        },
+      },
+    };
+  </script>
   <style>
     @media print {
-      .no-print { display: none !important; }
-      body { background: white; padding: 0; }
-      .page-container { box-shadow: none; border: none; max-width: 100%; padding: 0; }
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff !important; }
     }
   </style>
 </head>
-<body class="bg-gray-100 text-gray-900 font-sans py-8 px-4">
+<body class="bg-white text-neutral-900 font-sans antialiased">
 
-  <!-- Action Bar (Hidden when printing/saving as PDF) -->
-  <div class="no-print max-w-4xl mx-auto mb-6 flex justify-between items-center bg-slate-900 text-white p-4 rounded-xl shadow">
-    <a href="apprentice.html" class="text-sm text-amber-400 hover:underline">&larr; Back to Apprentice Form</a>
-    <button onclick="window.print()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2 rounded-lg text-sm shadow transition">
-      Download / Print as PDF
-    </button>
-  </div>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <span class="w-10 h-10 rounded-full border border-white/30 bg-white/5 flex items-center justify-center font-serif text-lg font-semibold tracking-tight">
+          abt
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-semibold tracking-wide">Ayobami Building-Tech</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400">Finishing &amp; Construction</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-neutral-200">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="services.html" class="hover:text-white transition">Services</a>
+        <a href="work-form.html" class="hover:text-white transition">Book a Service</a>
+        <a href="apprentice.html" class="hover:text-white transition">Apprenticeship</a>
+        <a href="agreement-form.html" class="text-white border-b border-clay pb-0.5">Agreement Form</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-3 shrink-0">
+        <button type="button" onclick="window.print()"
+                class="bg-clay hover:bg-clayDark text-white text-sm font-medium px-5 py-2.5 transition">
+          Print / Save PDF
+        </button>
+        <a href="https://wa.me/2348103215804" target="_blank" rel="noopener noreferrer"
+           class="border border-white/35 hover:border-white text-white text-sm font-medium px-4 py-2.5 transition">
+          WhatsApp
+        </a>
+      </div>
+
+      <button id="menuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 text-white">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-obsidian border-t border-white/10 px-5 py-5 space-y-3 text-sm">
+      <a href="index.html" class="block py-1.5 text-neutral-200">Home</a>
+      <a href="services.html" class="block py-1.5 text-neutral-200">Services</a>
+      <a href="work-form.html" class="block py-1.5 text-neutral-200">Book a Service</a>
+      <a href="apprentice.html" class="block py-1.5 text-neutral-200">Apprenticeship</a>
+      <a href="agreement-form.html" class="block py-1.5 text-white font-medium">Agreement Form</a>
+      <div class="pt-3 flex flex-col gap-2">
+        <button type="button" onclick="window.print()" class="bg-clay text-white text-center py-2.5 font-medium">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
 
   <!-- Printable Document -->
-  <div class="page-container max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-xl shadow-lg border border-gray-200 text-sm leading-relaxed space-y-6">
-
-    <!-- Header -->
-    <div class="border-b-2 border-gray-800 pb-4">
-      <h1 class="text-lg font-extrabold uppercase">AYOBAMI BUILDING INTERIOR AND EXTERIOR DESIGN VENTURE</h1>
-      <p>Ondo State | 08103215804 | <a href="mailto:Adeusiayobami73@gmail.com" class="text-blue-700 underline">Adeusiayobami73@gmail.com</a></p>
-      <p>Facebook: Ay Bam Bam | TikTok: @aybambam</p>
-    </div>
-
-    <h2 class="text-base font-extrabold uppercase text-center underline">APPRENTICESHIP AGREEMENT FORM</h2>
-
-    <!-- Parties -->
-    <div class="space-y-4">
-      <div>
-        <p class="font-bold">Between:</p>
-        <p>Master: __________________________________________</p>
-        <p>Phone: ___________________________________________</p>
-      </div>
-      <div>
-        <p class="font-bold">Trade: Building Technology / Construction Work</p>
-        <p>Bricklaying, Tiling, POP, etc.)</p>
-      </div>
-      <div>
-        <p class="font-bold">And:</p>
-        <p>Apprentice: ______________________________________</p>
-        <p>Age: __________________ Phone: ____________________</p>
-        <p>Parent / Guardian Name: ___________________________</p>
-        <p>Parent Phone: ____________________________________</p>
-        <p>Parent Address: __________________________________</p>
-      </div>
-    </div>
-
-    <!-- Agreement -->
-    <div class="space-y-3">
-      <p class="font-bold">Agreement:</p>
-      <p><strong>1.</strong> The Apprentice shall learn the trade under <strong>AYOBAMI BUILDING INTERIOR AND EXTERIOR DESIGN VENTURE</strong> for ____ years, starting from ___/___/202__ to ___/___/202__.</p>
-      <p><strong>2.</strong> The Apprentice must obey all rules and regulations given by the Master.</p>
-      <p><strong>Trade To Learn:</strong> _______________________________ (e.g. Complete Building Construction, Bricklaying &amp; Plastering, Tiling, POP, etc.)</p>
-      <p>WHEREAS the Master is skilled and experienced in Building Technology and Building Construction, and the Apprentice desires to learn the said trade under the Master.</p>
-    </div>
-
-    <!-- Section 3 -->
-    <div class="space-y-1">
-      <p class="font-bold">3. Training Scope: The Master shall teach the Apprentice:</p>
-      <ul class="list-none pl-4 space-y-1">
-        <li>a) Site measurement, setting out &amp; foundation</li>
-        <li>b) Block laying, plastering, rendering &amp; concrete works</li>
-        <li>c) Reading &amp; interpreting building drawings</li>
-        <li>d) Tiling, POP, screeding &amp; finishing works and more related to building construction</li>
-        <li>e) Estimation of materials, costing &amp; client handling</li>
-        <li>f) Use, care &amp; maintenance of tools and machines</li>
-        <li>g) Safety practices on site</li>
-      </ul>
-    </div>
-
-    <p><strong>4. Working Hours:</strong> Monday - Saturday, 7:30am - 6:00pm. Sunday shall be a rest day, except for emergency site work communicated in advance by the Master.</p>
-    <p><strong>5. Place of Training:</strong> Akure and any site where the Master has projects — Akure, Ado-Ekiti, Ondo Town, Lagos (for big jobs).</p>
-
-    <!-- Section B -->
-    <div class="space-y-1">
-      <h3 class="font-bold uppercase">SECTION B: MONEY MATTERS</h3>
-      <p><strong>6. Training Fee:</strong> The Parent/Guardian shall pay ₦______________ as training / enrollment fee.</p>
-      <p>Payment: Full / Installment.</p>
-      <p>First payment: ₦____________ on or before ____________</p>
-      <p>Balance: ₦____________ on or before ____________</p>
-    </div>
-
-    <!-- Section C -->
-    <div class="space-y-2">
-      <h3 class="font-bold uppercase">SECTION C: ALLOWANCE, FEEDING AND ACCOMMODATION</h3>
-      <p><strong>Allowance:</strong> The Apprentice shall not be entitled to any monthly allowance, salary, or monetary payment throughout the period of training.</p>
-      <p><strong>Feeding:</strong> The Master shall provide feeding for the Apprentice while on site and during working hours.</p>
-      <p><strong>Accommodation:</strong> The Master shall provide accommodation for the Apprentice for the duration of the training, where necessary and as arranged by the Master.</p>
-      <p>The Apprentice shall maintain cleanliness and good conduct in the accommodation provided, and shall take proper care of all items and facilities therein.</p>
-      <p>Feeding and accommodation provided under this Agreement shall be strictly for the purpose of training and shall cease upon completion, termination, or abandonment of the training.</p>
-    </div>
-
-    <!-- Section D -->
-    <div class="space-y-2">
-      <h3 class="font-bold uppercase">SECTION D: SETTLEMENT / FREEDOM</h3>
-      <p>Upon completion of the agreed training period, settlement and freedom shall be discussed and agreed upon by the Master and the Apprentice (together with the Parent/Guardian), provided that the Apprentice has diligently learned the work within the agreed period.</p>
-      <p>The nature and value of the settlement, whether in cash, working tools, or both, shall be determined by the Master, based on the Apprentice's conduct, dedication, skill level, and overall performance during the training period.</p>
-      <p>No settlement shall be paid if the Apprentice absconds, abandons training, or is terminated for misconduct.</p>
-      <p>The Apprentice and Parent/Guardian understand and agree that settlement is not automatic, but is dependent on satisfactory completion and good character throughout the training period.</p>
-    </div>
-
-    <!-- Section E -->
-    <div class="space-y-1">
-      <h3 class="font-bold uppercase">SECTION E: 7. DUTIES OF THE APPRENTICE</h3>
-      <p>The Apprentice shall:</p>
-      <ul class="list-none pl-4 space-y-1">
-        <li>a) Report to work punctually and remain until closing time</li>
-        <li>b) Obey the Master, senior workers, engineers, and site supervisors</li>
-        <li>c) Clean and properly store all tools after each day's work</li>
-        <li>d) Safeguard the Master's materials, funds, equipment, and confidential client information</li>
-        <li>e) Report any damage, loss, or accident immediately</li>
-        <li>f) Wear the prescribed uniform and safety gear, including safety boots, helmet, and gloves, at all times on site</li>
-      </ul>
-    </div>
-
-    <!-- 8. Prohibited Conduct -->
-    <div class="space-y-1">
-      <h3 class="font-bold uppercase">8. PROHIBITED CONDUCT</h3>
-      <p>The Apprentice shall NOT:</p>
-      <ul class="list-none pl-4 space-y-1">
-        <li>a) Accept private jobs from the Master's clients without the Master's prior written consent</li>
-        <li>b) Steal, lie, fight, or engage in any form of dishonesty</li>
-        <li>c) Smoke, consume alcohol, or use drugs during working hours or on site</li>
-        <li>d) Use a mobile phone for personal purposes during working hours, except during break time</li>
-        <li>e) Remove the Master's tools, cement, or building materials from the site without permission</li>
-        <li>f) Bring visitors to the site without the Master's permission</li>
-        <li>g) Post photographs or videos of the Master's projects or clients' properties on social media without permission</li>
-        <li>h) Give an excuse for being unavailable for work without a reasonable reason</li>
-      </ul>
-    </div>
-
-    <!-- Section F -->
-    <div class="space-y-1">
-      <h3 class="font-bold uppercase">SECTION F: 9. DUTIES OF THE MASTER</h3>
-      <p>The Master shall:</p>
-      <ul class="list-none pl-4 space-y-1">
-        <li>a) Teach the Apprentice diligently, patiently, and without withholding knowledge</li>
-        <li>b) Provide the necessary tools and opportunities for practical learning</li>
-        <li>c) Correct the Apprentice through verbal warnings, written warnings, and suspension, and not through physical assault</li>
-        <li>d) Treat the Apprentice fairly and with dignity</li>
-        <li>e) Ensure the Apprentice is not used solely as a labourer without training</li>
-      </ul>
-    </div>
-
-    <!-- 10. Discipline -->
-    <div class="space-y-2">
-      <h3 class="font-bold uppercase">10. DISCIPLINE</h3>
-      <p><strong>10.1.</strong> The following disciplinary procedure shall apply:</p>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>First Offence: Verbal Warning</li>
-        <li>Second Offence: Written Warning, to be signed by the Parent/Guardian</li>
-        <li>Third Offence: Suspension for one (1) week without allowance</li>
-        <li>Fourth Offence: Termination of Agreement</li>
-      </ul>
-      <p><strong>10.2.</strong> The following offences shall attract immediate termination:</p>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>Theft</li>
-        <li>Fighting, assault, or threat to life</li>
-        <li>Diverting the Master's jobs or clients</li>
-        <li>Immoral conduct with a client or a member of a client's household</li>
-        <li>Deliberate destruction of tools or materials</li>
-      </ul>
-    </div>
-
-    <!-- 11 - 17 -->
-    <div class="space-y-3">
-      <div>
-        <h3 class="font-bold uppercase">11. TERMINATION</h3>
-        <p><strong>11.1.</strong> If the Agreement is terminated due to the Apprentice's misconduct, the Parent/Guardian shall forfeit the training fee and the Apprentice shall not be entitled to any settlement.</p>
-        <p><strong>11.2.</strong> If the Apprentice wishes to withdraw voluntarily, the Parent/Guardian shall give the Master one (1) month's written notice.</p>
-        <p><strong>11.3.</strong> If the Master fails to provide training within the first six (6) months, or uses the Apprentice only as a labourer, the Parent/Guardian may terminate the Agreement and request a refund of the balance of the training fee.</p>
+  <main class="max-w-4xl mx-auto px-5 lg:px-8 py-14 lg:py-20">
+    <div class="border border-neutral-300 bg-white p-8 sm:p-12 space-y-10">
+      <div class="border-b border-neutral-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.24em] text-clay font-semibold">Official Trade Document</p>
+          <h1 class="mt-2 font-serif text-4xl font-semibold text-neutral-900">Apprenticeship Agreement Form</h1>
+        </div>
+        <button type="button" onclick="window.print()"
+                class="no-print border border-neutral-900 px-5 py-2.5 text-sm font-medium hover:bg-stoneBg transition self-start sm:self-auto">
+          Print / Save PDF
+        </button>
       </div>
 
-      <div>
-        <h3 class="font-bold uppercase">12. SICKNESS AND ACCIDENT</h3>
-        <p><strong>12.1.</strong> In the event of sickness or accident on site, the Master shall provide immediate first aid, take the Apprentice to the nearest hospital, and inform the Parent/Guardian immediately.</p>
-        <p><strong>12.2.</strong> Medical expenses arising from a site accident shall be borne by the Master up to _____%, while expenses for illness unrelated to work shall be borne by the Parent/Guardian.</p>
-        <p><strong>12.3.</strong> If the Apprentice is ill, the Parent/Guardian must inform the Master before 8:00am on the day of absence.</p>
-      </div>
+      <section class="space-y-4 text-sm text-neutral-700 leading-relaxed">
+        <h2 class="font-serif text-2xl font-semibold text-neutral-900">1. Parties &amp; Scope</h2>
+        <p>
+          This agreement is entered into between <strong>AYOBAMI BUILDING-TECH</strong> (Master / Trainer), the undersigned <strong>Apprentice</strong>, and the <strong>Parent / Guardian</strong> for hands-on training in P.O.P ceiling installation, interior/exterior wall screeding, and building finishing practices.
+        </p>
+      </section>
 
-      <div>
-        <h3 class="font-bold uppercase">13. ABSENCE</h3>
-        <p>The Apprentice shall not be absent for more than two (2) days in a month without prior permission. Continuous absence for five (5) working days without notice shall be regarded as abandonment of training.</p>
-      </div>
+      <section class="space-y-3 text-sm text-neutral-700 leading-relaxed">
+        <h2 class="font-serif text-2xl font-semibold text-neutral-900">2. Daily Rules &amp; Site Conduct</h2>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Resume work punctually at the scheduled site time and notify leadership early in case of illness.</li>
+          <li>Inspect and account for all tools, ladders, and materials before and after work.</li>
+          <li>Wear required safety gear and follow jobsite instructions at all times.</li>
+          <li>Keep personal mobile devices off during active mixing, scaffolding, or finishing tasks.</li>
+          <li>Leave work zones clean and orderly before closing each day.</li>
+          <li>Treat the Master, colleagues, apprentices, and clients with respect and honesty.</li>
+        </ol>
+      </section>
 
-      <div>
-        <h3 class="font-bold uppercase">14. DAMAGES</h3>
-        <p>If the Apprentice damages any tool or material through carelessness, negligence, or playfulness, the cost of repair or replacement shall be deducted from the Apprentice's allowance or settlement.</p>
-      </div>
-
-      <div>
-        <h3 class="font-bold uppercase">15. DISPUTE RESOLUTION</h3>
-        <p>Any dispute arising from this Agreement shall first be settled amicably by both parties and their witnesses/family elders. If settlement fails, the matter may be referred to the appropriate authority or court of competent jurisdiction.</p>
-      </div>
-
-      <div>
-        <h3 class="font-bold uppercase">16. ENTIRE AGREEMENT</h3>
-        <p>This Agreement constitutes the entire understanding between the parties. No other verbal agreement shall be valid unless it is written and signed by both parties.</p>
-      </div>
-    </div>
-
-    <!-- Signatures -->
-    <div class="pt-4 space-y-4">
-      <h3 class="font-bold uppercase">SIGNATURES</h3>
-      <p>IN WITNESS WHEREOF, the parties have signed this Agreement on the date first written above.</p>
-
-      <div class="space-y-4 pt-2">
-        <p><strong>MASTER:</strong><br />Full Name: _______________________ Signature: _____________________ Date: _____________</p>
-        <p><strong>APPRENTICE:</strong><br />Full Name: _______________________ Signature: _____________________ Date: _____________</p>
-        <p><strong>PARENT / GUARDIAN:</strong><br />Full Name: _______________________ Signature: _____________________ Date: _____________</p>
-        <p><strong>WITNESS 1 (For Master):</strong><br />Full Name: _______________________ Phone: _______________ Signature: ___________________</p>
-        <p><strong>WITNESS 2 (For Parent):</strong><br />Full Name: _______________________ Phone: _______________ Signature: ___________________</p>
-      </div>
-    </div>
-
-    <!-- Appendix -->
-    <div class="border-t-2 border-gray-800 pt-6 space-y-2">
-      <h3 class="font-bold uppercase">DAILY RULES AND REGULATIONS — APPENDIX</h3>
-      <ol class="list-decimal pl-5 space-y-1">
-        <li>Resume work by 7:30am daily.</li>
-        <li>Inspect and confirm all tools before and after work.</li>
-        <li>Wear complete safety gear at all times.</li>
-        <li>Mobile phones shall be kept aside during working hours.</li>
-        <li>Clean the site before closing each day.</li>
-        <li>Respect the Master, colleagues, and clients.</li>
-        <li>Maintain honesty, discipline, and good character at all times. Always look neat.</li>
-      </ol>
-      <p class="pt-3 font-bold">Good luck, and thank you.</p>
-    </div>
-
-  </div>
-</body>
-</html>
+      <section class="grid sm:grid-cols-2 gap-6 pt-4 border-t border-neutral-200 text-sm">
+        <div class="space-y-4">
+          <p class="font-semibold uppercase tracking-wider text-xs text-neutral-500">Apprentice</p>
+          <div class="border-b border-neutral-400 pb-1 text-neutral-400">Full Name</div>
+          <div class="border-b border-neutral-400 pb-1 text-neutral-400">Signature &amp; Date</div>
+        </div>
+        <div class="space-y-4">
+          <p class="font-semibold uppercase tracking-wider text-xs text-neutral-500">Parent / Guardian</p>
+          <div class="border-b border-neutral-400 pb-1 text-neutral-400">Full Name &amp; Phone</div>
+          <div class="border-
