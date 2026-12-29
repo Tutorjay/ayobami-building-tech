@@ -1,66 +1,69 @@
-const TARGET_EMAIL = "Ayobamiayobami73@gmail.com";
-const CC_EMAIL = "justusjamb2019@gmail.com";
 const WHATSAPP_NUMBER = "2348103215804";
+const PRIMARY_EMAIL = "Ayobamiayobami73@gmail.com";
+const CC_EMAIL = "justusjamb2019@gmail.com";
 
-async function handleDualSubmit(formElement, statusElement, whatsappMessage) {
-  statusElement.classList.remove("hidden", "text-red-500", "text-green-600", "text-green-400");
-  statusElement.classList.add("text-amber-500");
-  statusElement.textContent = "Sending your details securely...";
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  const formData = new FormData(formElement);
-  // Copy submissions to the second email for delivery confirmation
-  formData.set("_cc", CC_EMAIL);
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+}
+
+document.querySelectorAll(".faq-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const panel = btn.nextElementSibling;
+    const icon = btn.querySelector(".faq-icon");
+    if (!panel) return;
+    const isHidden = panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !isHidden);
+    if (icon) icon.textContent = isHidden ? "\u2212" : "+";
+  });
+});
+
+async function handleFormSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  const statusEl = form.querySelector("#formStatus") || document.getElementById("formStatus");
+  const submitBtn = form.querySelector("button[type='submit']");
+  const formType = form.dataset.formType || "Website Inquiry";
+
+  const formData = new FormData(form);
+  formData.append("_subject", `New ${formType} - AYOBAMI BUILDING-TECH`);
+  formData.append("_cc", CC_EMAIL);
+  formData.append("_captcha", "false");
+  formData.append("_template", "table");
+
+  const lines = [`*New ${formType}*`, ""];
+  for (const [key, value] of formData.entries()) {
+    if (!key.startsWith("_") && String(value).trim() !== "") {
+      lines.push(`*${key.replace(/_/g, " ")}:* ${value}`);
+    }
+  }
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+  if (submitBtn) submitBtn.disabled = true;
+  if (statusEl) statusEl.textContent = "Dispatching to email before opening WhatsApp...";
 
   try {
-    await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+    await fetch(`https://formsubmit.co/ajax/${PRIMARY_EMAIL}`, {
       method: "POST",
-      body: formData
+      headers: { Accept: "application/json" },
+      body: formData,
     });
+    if (statusEl) statusEl.textContent = "Sent. Opening WhatsApp...";
   } catch (err) {
-    console.warn("Email submission warning:", err);
+    if (statusEl) statusEl.textContent = "Opening WhatsApp...";
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+    window.location.href = waUrl;
   }
-
-  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-  window.open(waUrl, "_blank", "noopener,noreferrer");
-
-  statusElement.classList.remove("text-amber-500");
-  statusElement.classList.add("text-green-500");
-  statusElement.textContent = "Submitted! Your details have been sent to both emails and WhatsApp is opening.";
-  formElement.reset();
 }
 
-const projectForm = document.getElementById("projectForm");
-if (projectForm) {
-  projectForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const msg =
-      `*NEW PROJECT REQUEST - AYOBAMI BUILDING-TECH*\n` +
-      `Name: ${document.getElementById("w_name").value}\n` +
-      `Phone: ${document.getElementById("w_phone").value}\n` +
-      `Email: ${document.getElementById("w_email").value || "N/A"}\n` +
-      `Location: ${document.getElementById("w_location").value}\n` +
-      `Service: ${document.getElementById("w_service").value}\n` +
-      `Timeline: ${document.getElementById("w_timeline").value}\n` +
-      `Details: ${document.getElementById("w_details").value || "N/A"}`;
-
-    handleDualSubmit(this, document.getElementById("workStatus"), msg);
-  });
-}
-
-const apprenticeForm = document.getElementById("apprenticeForm");
-if (apprenticeForm) {
-  apprenticeForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const msg =
-      `*NEW APPRENTICE APPLICATION - AYOBAMI BUILDING-TECH*\n` +
-      `Name: ${document.getElementById("a_name").value}\n` +
-      `Age: ${document.getElementById("a_age").value}\n` +
-      `Phone: ${document.getElementById("a_phone").value}\n` +
-      `Email: ${document.getElementById("a_email").value}\n` +
-      `Mother's Name: ${document.getElementById("a_mother_name").value}\n` +
-      `Mother's Phone: ${document.getElementById("a_mother_phone").value}\n` +
-      `Previous Knowledge: ${document.getElementById("a_knowledge").value}`;
-
-    handleDualSubmit(this, document.getElementById("apprenticeStatus"), msg);
-  });
-}
+["workForm", "apprenticeForm"].forEach((id) => {
+  const form = document.getElementById(id);
+  if (form) form.addEventListener("submit", handleFormSubmit);
+});
